@@ -35,7 +35,13 @@
 4. **Project Settings > API** 에서 `Project URL`, `anon public` 키, `service_role` 키를 복사해 둡니다.
 
 ### 2. 처음 내용 넣기와 관리자 계정 만들기
-컴퓨터에 Node.js 20 이상이 있어야 합니다.
+
+**가장 쉬운 방법 (프로그램 설치 없이)**
+1. SQL Editor 에서 `supabase/seed.sql` 내용을 붙여 넣고 Run 합니다. (글, 영상, 사진 앨범이 들어갑니다)
+2. Authentication > Users > Add user 로 관리자 이메일과 비밀번호를 만듭니다. (Auto Confirm User 체크)
+3. SQL Editor 에서 `supabase/make-admin.sql` 의 이메일을 바꿔 Run 합니다.
+
+**또는 컴퓨터에서 명령어로** (Node.js 20 이상 필요)
 
 ```bash
 cp .env.example .env.local      # 그리고 .env.local 에 위에서 복사한 값을 넣습니다
@@ -45,7 +51,10 @@ npm run create-admin -- 이메일주소 비밀번호   # 관리자 계정 (여�
 npm run dev                     # http://localhost:3000 에서 확인
 ```
 
-### 3. 인터넷에 올리기 (Vercel)
+### 3. 인터넷에 올리기 (Netlify 또는 Vercel)
+Netlify: Add new site > Import an existing project > GitHub > nykss-site 를 고르고, Environment variables 에 아래 값을 넣은 뒤 Deploy.
+
+Vercel 도 같은 방법입니다.
 1. 이 폴더를 GitHub 저장소로 올립니다.
 2. https://vercel.com 에서 GitHub 저장소를 **Import** 합니다.
 3. **Environment Variables** 에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL` 세 가지를 넣고 Deploy 합니다. (`SUPABASE_SERVICE_ROLE_KEY` 는 넣지 않습니다)
