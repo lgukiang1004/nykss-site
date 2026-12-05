@@ -42,7 +42,14 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <div id="mobile-menu" className="mobile-menu">
+        <div id="mobile-menu" className="mobile-menu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+          <div className="mm-top">
+            <Link href="/" className="brand" aria-label={`${site.name} 홈`}>
+              <img src="/images/site/logo.png" alt="" width={44} height={44} />
+              <span>{site.name}</span>
+            </Link>
+            <button className="menu-btn" onClick={() => setOpen(false)}><Icon name="close" />닫기</button>
+          </div>
           <div style={{ display: "grid", gap: 10, gridTemplateColumns: "1fr 1fr", marginTop: 4 }}>
             <Link className="btn btn-orange" href="/apply">수강 신청</Link>
             <Link className="btn" href="/consult">상담 예약</Link>
