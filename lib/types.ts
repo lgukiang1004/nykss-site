@@ -1,0 +1,9 @@
+export type Course = { id: string; name: string; summary: string | null; description: string | null; hours: string | null; audience: string | null; fee: string | null; sort: number; is_active: boolean };
+export type ClassSession = { id: string; course_id: string | null; title: string; start_date: string | null; end_date: string | null; schedule: string | null; time_text: string | null; location: string | null; capacity: number | null; fee: string | null; status: string; notes: string | null; is_published: boolean };
+export type Post = { id: string; board: "notice" | "free" | "review"; title: string; body: string | null; author_name: string | null; image_url: string | null; youtube_url: string | null; is_pinned: boolean; is_hidden: boolean; created_at: string };
+export type VideoCategory = { id: string; slug: string; name: string; description: string | null; sort: number };
+export type Video = { id: string; category_id: string | null; title: string; youtube_url: string; sort: number; is_featured: boolean; created_at: string };
+export type Column = { id: string; title: string; summary: string | null; body: string | null; cover_url: string | null; images: string[]; author: string | null; published_at: string | null; is_published: boolean };
+export type Product = { id: string; name: string; price: number | null; price_note: string | null; description: string | null; image_url: string | null; sort: number; is_active: boolean };
+export type Album = { id: string; title: string; description: string | null; event_date: string | null; cover_url: string | null; sort: number; is_published: boolean };
+export type AlbumItem = { id: string; album_id: string; image_url: string | null; youtube_url: string | null; caption: string | null; sort: number };
