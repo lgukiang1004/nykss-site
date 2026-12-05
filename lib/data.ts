@@ -13,7 +13,8 @@ export const isPreview = !hasSupabase;
 async function q<T>(fn: (db: ReturnType<typeof supabasePublic>) => PromiseLike<{ data: T | null; error: unknown }>, fallback: T): Promise<T> {
   if (!hasSupabase) return fallback;
   const { data, error } = await fn(supabasePublic());
-  if (error) { console.error("[data]", error); return fallback; }
+  // 데이터베이스가 연결된 뒤에는 오류가 나도 처음 내용으로 대신하지 않습니다 (없는 글로 연결되는 것을 막기 위해)
+  if (error) { console.error("[data]", error); return (Array.isArray(fallback) ? [] : fallback) as T; }
   return (data ?? fallback) as T;
 }
 
