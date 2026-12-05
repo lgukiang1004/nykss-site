@@ -13,7 +13,13 @@ export async function signIn(_: AdminState, f: FormData): Promise<AdminState> {
   if (!hasSupabase) return { error: "Supabase 가 아직 연결되지 않았습니다. 설치 안내서를 따라 연결해 주세요." };
   const db = await supabaseServer();
   const { error } = await db.auth.signInWithPassword({ email: String(f.get("email") || "").trim(), password: String(f.get("password") || "") });
-  if (error) return { error: "이메일 또는 비밀번호가 맞지 않습니다." };
+  if (error) {
+    const m = (error.message || "").toLowerCase();
+    if (m.includes("not confirmed")) return { error: "이메일 인증이 안 된 계정입니다. Supabase > Authentication > Users 에서 이 계정을 지우고, Add user 때 'Auto Confirm User' 를 체크해서 다시 만들어 주세요." };
+    if (m.includes("invalid login") || m.includes("invalid credentials")) return { error: "이메일 또는 비밀번호가 맞지 않습니다. (Supabase 에서 만든 계정과 같은지 확인해 주세요)" };
+    if (m.includes("email logins are disabled") || m.includes("provider")) return { error: "Supabase 에서 이메일 로그인이 꺼져 있습니다. Authentication > Sign In / Providers > Email 을 켜 주세요." };
+    return { error: "로그인하지 못했습니다: " + error.message + " (Netlify 의 Supabase 주소와 키가 맞는지 확인해 주세요)" };
+  }
   redirect("/admin");
 }
 
